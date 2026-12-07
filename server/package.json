@@ -8,7 +8,7 @@
     "dev": "node --watch src/index.js"
   },
   "dependencies": {
-    "@colyseus/schema": "^2.0.37",
+    "@colyseus/schema": "^3.0.0",
     "@colyseus/ws-transport": "^0.16.5",
     "colyseus": "^0.16.5"
   }
