@@ -3106,8 +3106,14 @@ async function mpConnect(){
     mpSetStatus('ПОДКЛЮЧЕНИЕ…');
     mpClient=new Colyseus.Client(MP_SERVER_URL);
     const opts={name:mpNick(),outfit:save.outfit||0,x:P.x||0,y:P.y||0,z:P.z||0,facing:P.facing||0};
-    mpRoom=await mpClient.joinOrCreate('hub',opts);
-    mpRoom.onStateChange(state=>mpApplyState(state));
+   mpRoom=await mpClient.joinOrCreate('hub',opts);
+
+mpRoom.onMessage('presence', data=>{
+  mpLastCount = Number(data.count) || 0;
+  $('mpCount').textContent = String(mpLastCount);
+});
+
+mpRoom.onStateChange(state=>mpApplyState(state));
     mpRoom.onLeave(()=>{mpClearRemotePlayers();mpRoom=null;mpClient=null;mpSetStatus('ОТКЛЮЧЕНО');toast('Соединение с онлайн-сервером закрыто',3)});
     mpRoom.onError((code,message)=>{console.error('[MAYBILAND MP]',code,message);toast('Ошибка онлайн-сервера: '+message,4)});
     mpRefreshFromState();
